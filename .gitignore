@@ -1,0 +1,84 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Secrets / local env — never commit
+.env
+*.env
+.env.*
+secrets/
+**/secrets/
+secrets.*
+credentials.*
+*_credentials*
+*.credentials.json
+config.secret.*
+.npmrc
+.netrc
+
+# Keys & certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+.ssh/
+
+# Cloud logins
+# AWS
+.aws/
+# DigitalOcean (token normally lives in .env, covered above)
+.doctl/
+# Cloudflare Wrangler: local secrets + local state
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Google Cloud: login folder, service-account key files
+.config/gcloud/
+application_default_credentials.json
+*service-account*.json
+*service_account*.json
+gcp-key*.json
+gcloud-key*.json
+# Terraform (any cloud): state and variable files often hold passwords in plain text
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform/
+
+!.env.example
+!.dev.vars.example
+
+# Claude: only what every clone needs
+.claude/*
+!.claude/README-*.md
+!.claude/hooks/
+!.claude/settings.json
+.claude/hooks/__pycache__/
+CLAUDE*.md
+
+# Public repo: docs/ is private by default
+docs/*
+!docs/adr/
+!docs/architecture/
+README-HANDOFF-*
