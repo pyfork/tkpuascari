@@ -82,3 +82,6 @@ docs/*
 !docs/adr/
 !docs/architecture/
 README-HANDOFF-*
+
+# Infra wiring lives in the private deploy repo, never here
+deploy/
