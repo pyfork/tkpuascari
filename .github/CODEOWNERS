@@ -1,0 +1,5 @@
+# Builder-Sonnet5.5-agent: one line per risk-map line, same order.
+/.github/** @pyfork
+/.claude/** @pyfork
+/.github/guard-data/locks/
+/.github/guard-data/retro-log.md
