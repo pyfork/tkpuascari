@@ -4,7 +4,8 @@
 
 ## Verified
 
-<!-- What you ran, and the result. Each claim points to a run, file or command. -->
+<!-- What you ran, and the result. Each claim points to a run, file or command.
+New tests: shown failing without the change. -->
 
 ## Risk
 
