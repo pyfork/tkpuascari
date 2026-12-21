@@ -1,0 +1,8 @@
+# Builder-Sonnet5.5-agent: the production runtime, read by runtime-check.sh.
+# Values from the owner (OS read on the server 2026-12-21, Ubuntu 24.04.5).
+# INSTALL names scripts/build.sh, which the walking skeleton adds
+# (docs/adr/ADR-001-stack.md). RUNTIME's Go version is the owner's call.
+RUNNER=ubuntu-24.04
+OS=ubuntu 24.04
+RUNTIME=go 1.27
+INSTALL=scripts/build.sh
