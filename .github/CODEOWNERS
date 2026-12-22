@@ -2,5 +2,6 @@
 /.github/** @pyfork
 /.claude/** @pyfork
 /docs/adr/** @pyfork
+/docs/architecture/** @pyfork
 /.github/guard-data/locks/
 /.github/guard-data/retro-log.md
