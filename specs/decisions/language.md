@@ -1,0 +1,13 @@
+# Language
+
+<!-- Lead-Fable5.2-agent, 2026-12-22 -->
+
+## 2026-12-21: launch language
+Decision: the site launches in English. All template text is in one file per language, so Malay can follow without code changes.
+Not taken: both languages at launch.
+Reason: one language ships sooner.
+
+## 2026-12-21: privacy notice
+Decision: the privacy notice is in English and Malay from launch.
+Not taken: an English notice first, Malay later.
+Reason: Malaysia's Personal Data Protection Act 2010, section 7(3), requires the notice in both languages.

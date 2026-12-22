@@ -1,3 +1,3 @@
 # adr
 
-One decision per file, numbered.
+One technical decision per file, numbered.
