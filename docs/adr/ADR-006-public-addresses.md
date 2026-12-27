@@ -31,7 +31,7 @@ Parents arrive from search engines, social media, messages and, later, printed c
 
 - The one true host is `puascari.com`. `www` redirects to it.
 - Addresses are lower-case words joined by hyphens, with no slash at the end. Any other spelling redirects in one step.
-- The school part is made from its name when an operator lists the school or approves its claim. Accents are dropped. If the name leaves no Latin letters, the operator types the address. If it is taken, the town is added, then a number. Every Malaysian state's name and the site's own words are reserved, so a school can never hold them.
+- The school part is made from its name when an operator approves its first claim. Accents are dropped. If the name leaves no Latin letters, the operator types the address. If it is taken, the town is added, then a number. Every Malaysian state's name and the site's own words are reserved, so a school can never hold them.
 - Every page states its own true address (canonical). The sitemap lists only published schools, towns that have schools, and town-and-curriculum pages an operator has reviewed. Search results with filters are marked `noindex` and are not listed.
 - Malay pages, when they come, live under `/ms/`; English stays as it is. [Google recommends a separate address for each language](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites).
 - Signed-in pages live outside `/preschool/` and `/search`. The level below a school's address is kept free for its later campaign pages.

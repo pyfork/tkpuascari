@@ -6,7 +6,7 @@ Deciders: the owner
 
 ## Context
 
-Every feature hangs on the same few things: people, schools, who controls which school, what is public, and which school has paid. Changing these after schools have claimed pages means moving live data. The model must allow a school to be listed before anyone claims it, one person to control several schools, a page to be edited without changing what the public sees, and a parent to save schools into lists.
+Every feature hangs on the same few things: people, schools, who controls which school, what is public, and which school has paid. Changing these after schools have claimed pages means moving live data. The model must allow a school to change owners or have none for a while, one person to control several schools, a page to be edited without changing what the public sees, and a parent to save schools into lists.
 
 It must also be able to show who wrote each public block of text and when. That need comes from research and is an input here, not yet a rule.
 
@@ -34,15 +34,15 @@ It must also be able to show who wrote each public block of text and when. That 
 - An **organisation** is who pays for one or more branches. It is made when an owner's first claim is approved, later ones by the same owner join it, and it gives nobody access by itself. A branch with no organisation is unclaimed.
 - A **membership** gives one person one role in one branch. It is the only way to reach a school's private data, other than being an operator. The first role is `owner`; others can be added. A claimed branch always has at least one owner.
 - A **claim** records who asked for which branch, its state (pending, approved, refused), who decided, when and why. An operator decides every claim, contested or not; nothing approves one automatically. Until then it gives no access.
-- Approving a claim makes the organisation and membership in one transaction. If the school is not listed yet, the claim carries its name, address and phone, and approval also makes the branch. If the branch already has owners, approval first does everything giving it up does (below).
-- A branch is `open`, `closed` (it stopped trading) or `removed` (taken off the site). Branch rows are never deleted, so an import cannot add a removed school again.
+- Approving a claim makes the organisation and membership in one transaction. If the school is not listed yet, the claim carries its name, address and phone, and approval also makes the branch. A claim on a branch that already has owners needs the superadmin's approval; an admin can only ask for it. Approval then first does everything giving it up does (below).
+- A branch is `open`, `closed` (it stopped trading) or `removed` (taken off the site). Branch rows are never deleted, so a removed school keeps its record and its address.
 
 **Draft and published**
 - Each branch has at most one draft: one document (JSONB) with a format version and a save number. A save that names an old number is refused, so a stale tab cannot overwrite newer work.
 - Each block in the document records who last changed it and when.
 - Publishing, in one transaction, freezes the draft as a numbered revision and writes the published copy: the page's document, plus search rows for town, programmes, ages, fees and facilities. The database checks those rows, for example that ages are in order. Revisions are never edited, with one exception ("Erasing a block"). Only operators can read old ones.
-- Operator-written listings use the same path. Each fact also records its source and date. A claim changes nothing in public: the operator's version stays until the school publishes.
-- The two declarations (data protection, photo consent) are add-only records for each branch. Withdrawing the first deletes the published copy and keeps the draft and revisions. The operator's earlier version does not come back by itself.
+- Operators do not list schools in advance. A school becomes public only when its approved owner publishes it.
+- The two declarations (data protection, photo consent) are add-only records for each branch. Withdrawing the first deletes the published copy and keeps the draft and revisions.
 
 **Erasing a block**
 - When a person's data or words must go, an operator can erase one block from every revision, the draft and the published copy, with its search rows and any photo files, in one action. The save number moves on, so an open tab cannot put it back.
@@ -54,7 +54,7 @@ It must also be able to show who wrote each public block of text and when. That 
 - Handing over starts with the owner. The new owner must accept it, and an operator must approve it, as with a claim. The branch then keeps its page, draft and records. If the payer changes, the plan runs to the end of the paid period and does not renew; the new owner starts their own.
 - Giving up a branch, in one transaction, ends its memberships, removes it from its organisation, deletes its draft, counts both declarations as withdrawn and deletes the published copy. The branch is then unclaimed.
 - The plan ends at once, not at the end of the paid period, and the page says so before the owner confirms. A job tells the payment provider to end it, and retries until the provider confirms. The account is erased only after that.
-- The public then sees "not found" at the school's address, as after a withdrawn declaration. The earlier public facts do not come back by themselves. The page returns when an operator lists the school again, or when a new owner's claim is approved and they publish.
+- The public then sees "not found" at the school's address, as after a withdrawn declaration. The page returns when a new owner's claim is approved and they publish.
 - The next owner starts with an empty draft and sees nothing private from the last one.
 - Deleting an account deletes its lists, sessions and remembered browsers, and erases its name, email and phone. A bare id stays, so that revisions, claims and declarations still hold.
 

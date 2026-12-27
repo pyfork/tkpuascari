@@ -6,7 +6,7 @@ Deciders: the owner
 
 ## Context
 
-The owner has decided that nobody has a password. School owners, parents and operators share one sign-in: type an email, get a 6-digit code, type the code. Signing up and signing in are the same two steps. ADR-008 says when sign-up opens to the public. This ADR settles how codes and sessions work. If it is wrong, people are locked out, or an account opens for the wrong person.
+The owner has decided that nobody has a password. School owners, parents and operators share one sign-in: type an email, get a 6-digit code, type the code. Signing up and signing in are the same two steps. ADR-003 adds passkeys. ADR-008 says when sign-up opens to the public. This ADR settles how codes and sessions work. If it is wrong, people are locked out, or an account opens for the wrong person.
 
 [NIST's current guidance](https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#ooba) does not accept email as a way to authenticate. The owner chose it for ease of use, so this ADR does not claim to meet that standard. It borrows the standard's figures where they fit. ADR-003 adds a second check for operators.
 
@@ -46,14 +46,14 @@ The owner has decided that nobody has a password. School owners, parents and ope
 - Sign-in mail goes ahead of all other jobs. A job that has not been sent 10 minutes after the request is dropped, so an old code never arrives late.
 - After 60 seconds the page offers a new code. If sending is failing, the page says so.
 - A retry can leave two emails for one request, and only the newest code works. Each email shows the time its code was made, to the second, and both the email and the page say to use the latest one.
-- There is no second way to receive a code. People already signed in stay signed in, and public pages never need sign-in.
+- There is no second way to receive a code. Someone who has added a passkey (ADR-003) can sign in with it. People already signed in stay signed in, and public pages never need sign-in.
 
 **Accounts and sessions**
 - An account is keyed by an id, never by the email. Emails are trimmed, lower-cased and unique.
 - A session is a random value of at least 128 bits in a [`__Host-` cookie](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) that is Secure, HttpOnly and SameSite=Lax. The database keeps only its SHA-256 hash. Each sign-in makes a new one.
 - A session lasts 30 days from sign-in, [the longest NIST advises at its lowest level](https://pages.nist.gov/800-63-4/sp800-63b.html#aal1reauth). "Sign out" ends this one; "sign out everywhere" ends all of them.
 - The session says who the person is. What they may do is read from the database on every request, so removing access works at the next click.
-- Changing the email, handing over or giving up a school, or deleting the account needs a code entered in the last 15 minutes. A new email takes effect only after a code sent to it is entered, and the old address is told.
+- Changing the email, handing over or giving up a school, or deleting the account needs a code or a passkey check in the last 15 minutes. A new email takes effect only after a code sent to it is entered, and the old address is told.
 - Sign-in attempts are deleted after two days, ended sessions after 30.
 
 ## Consequences
@@ -61,7 +61,7 @@ The owner has decided that nobody has a password. School owners, parents and ope
 + There are no passwords to store, reset or leak, and nothing to remember.
 + Access can be taken away at once.
 − Sign-in is only as strong as the person's own email account. Operators get a second check; school owners and parents do not.
-− Sign-in depends on one email provider. While it is down, nobody new can sign in.
+− Sign-in depends on one email provider. While it is down, only people with a passkey can sign in.
 − Someone who asks for a code in one browser and types it in another is refused, and must ask again.
 − The limits can still make a real person wait when they sign in on a new device, or after 180 days away.
 − Remembered browsers are one more cookie and table to explain in the privacy notice and to clean up.
@@ -71,6 +71,6 @@ The owner has decided that nobody has a password. School owners, parents and ope
 
 - In any week, fewer than 90% of people who ask for a code sign in within 10 minutes.
 - Sign-in mail fails, or takes longer than 60 seconds to hand over, for more than 1% of codes in a month: consider a second sending provider.
-- A school account is confirmed to have been opened by someone who should not have it: offer the check in ADR-003 to schools.
+- A school account is confirmed to have been opened by someone who should not have it: consider requiring a passkey for schools.
 
 Design-Opus5.6-agent

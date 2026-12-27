@@ -35,7 +35,7 @@ ADR-001 also leaves WhatsApp to be "decided at Phase 3". The owner has since put
 - One production setting controls this. It is off by default. While it is off:
   - no page shows a link to sign up, claim a school, save a school or send an enquiry, and the addresses for claims, lists and enquiries answer "not found" (404);
   - the sign-in page works for operators only. It gives everyone the same answer, sends a code only to an operator's address, and stores no other address typed into it;
-  - operators can sign in, add admins, and add and edit listings, but the public cannot see those listings yet.
+  - operators can sign in and add admins. There are no schools to show, because schools are listed only by their owners (ADR-004).
 - A test covers each of these with the setting off.
 - Operator addresses come from two places only: the superadmin's is set by a command run on the server, and the superadmin adds the admins'.
 - If the review finds that the storage location must change, ADR-001's own "Revisit when" applies before the setting is turned on.
@@ -50,10 +50,10 @@ ADR-001 also leaves WhatsApp to be "decided at Phase 3". The owner has since put
 ## Consequences
 
 + Everyone's details follow one rule, and one switch enforces it.
-+ Sign-in, claims and listings can be built and tried by operators while the review runs.
++ Sign-in, claims and pages can be built, and tried with made-up schools, while the review runs.
 + WhatsApp needs no change to the design, only a new kind of job.
 − The first school sign-ups wait for someone outside the project to answer, and then for those answers to be built. The product can be finished and still have no schools signing up. Nothing in the build shortens that wait, so the review has to be booked early.
-− Schools cannot be invited to claim their pages until the setting is on.
+− Schools cannot be invited until the setting is on, and the directory is empty until they sign up.
 − WhatsApp adds a provider, message templates to get approved, and a record of which schools agreed to receive notices.
 
 ## Revisit when
