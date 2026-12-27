@@ -17,11 +17,11 @@ Parents research preschools on Google and social media. Fees, ages, hours and pr
 |---|---|
 | **School owner** in Petaling Jaya (first; the one who pays) | A correct page they control, more parents, and proof of what brought them |
 | **Parent** choosing a preschool, usually on a phone | Schools in their town, facts to compare, quick contact, and a shortlist |
-| **Operator** (the people who run Puascari) | To list schools, settle disputed claims and read the targets. A superadmin manages the admins; admins manage the rest. Both see school staff contacts |
+| **Operator** (the people who run Puascari) | To list schools, approve every claim and read the targets. A superadmin manages the admins; admins manage the rest. Both see school staff contacts |
 
 ## Top three journeys
 
-**1. An owner claims a free page.** The operator has already listed the school from public facts, with no photos. The owner follows a social media post, signs up with a 6-digit code sent by email, and claims the school, or adds it if it is missing. There are no passwords. Owners, admins and parents share one sign-in. If someone else has already claimed it, the operator decides; until then the second person can change nothing and sees nothing private. The owner fills in a draft, confirms the school's data-protection declaration and publishes. Withdrawing the declaration takes the school's version down and keeps the draft. Photos show only while the school also confirms it has photo consent.
+**1. An owner claims a free page.** The operator has already listed the school from public facts, with no photos. The owner follows a social media post, signs up with a 6-digit code sent by email, and claims the school, or adds it if it is missing. There are no passwords. Owners, admins and parents share one sign-in; admins also confirm with a passkey. The operator approves every claim; until then the person can change nothing and sees nothing private. The owner fills in a draft, confirms the school's data-protection declaration and publishes. Withdrawing the declaration takes the school's version down and keeps the draft. Photos show only while the school also confirms it has photo consent.
 
 **2. A parent finds and contacts a school.** The parent arrives from Google or social media on a town page, or searches by town, then narrows by age, session, curriculum, facilities and fee. The school's page shows address, hours, programmes and fees, and works with scripts turned off. One tap phones, opens WhatsApp, gives directions or opens the school's website. On a paid school's page the parent can also send a short enquiry, which never asks for a child's name or birth date. None of this needs an account. Parents can also save schools into lists they name, rename and remove; they are first asked to sign in, by email and code, at the first Save. Other parents cannot see those lists, and a school cannot see who saved it. Refusing tracking blocks nothing, and no parent's name, contact details or message goes to an ad company.
 
@@ -42,9 +42,9 @@ Parents research preschools on Google and social media. Fees, ages, hours and pr
 
 ## Smallest working version
 
-An owner in Petaling Jaya finds their school already listed, signs up, claims it, corrects it, confirms the declaration and publishes. A parent with the link can read the page on a phone and contact the school. The operator can add schools and read the sign-up count.
+An owner in Petaling Jaya finds their school already listed, signs up, claims it, and once the operator approves, corrects it, confirms the declaration and publishes. A parent with the link can read the page on a phone and contact the school. The operator can add schools, approve claims and read the sign-up count. Nobody signs up, school owners included, until a local reviewer has checked the data-protection side.
 
-What follows, in order, is all planned; none of it is a cut. No parent's details, for saved lists or for enquiries, are collected until a local reviewer has checked the data-protection side.
+What follows, in order, is all planned; none of it is a cut.
 
 1. **The rest of the free directory** (P1, plus saved lists): search and filters, parents' saved lists straight after, town and curriculum pages, photos, page views.
 2. **Paid plans** (P2), as soon as possible, without waiting for all of step 1: cards first, online bank transfer (FPX) straight after. The Featured panel, a richer page, more photos, contact taps and their sources. The plan page lists only what is already built.
