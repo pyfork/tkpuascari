@@ -1,6 +1,6 @@
 # ADR-003: Operators confirm with a passkey after the emailed code
 
-Status:   Proposed
+Status:   Proposed (Accepted when this file merges)
 Door:     two-way (it can be tightened or replaced without touching other accounts)
 Deciders: the owner
 
