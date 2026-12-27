@@ -4,7 +4,7 @@
      private file's path or title. -->
 
 ## Words
-- **center**: what screens call one place of one type: a preschool, a tuition center or a child development center.
+- **center**: what screens call one place of one type: a preschool, a tuition center or a child development center. Public pages spell it "centre".
 - **child development center**: offers therapy and early intervention, enrichment classes, both, or more.
 - **listing**: a center in the code and the data. A place that is both a preschool and a tuition center has two.
 - **brand**: a name shared by several centers. Owning one gives no access to them.
