@@ -51,7 +51,7 @@ It must also be able to show who wrote each public block of text and when. That 
 
 **Giving up a school, and deleting an account**
 - A branch's only owner must hand it over or give it up before their account can be deleted. The superadmin must hand over that role first (ADR-003).
-- Handing over is the owner's own act, not a claim. The new owner must accept it, the operators are told, and the branch keeps its page, draft and records. If the payer changes, the plan runs to the end of the paid period and does not renew; the new owner starts their own.
+- Handing over starts with the owner. The new owner must accept it, and an operator must approve it, as with a claim. The branch then keeps its page, draft and records. If the payer changes, the plan runs to the end of the paid period and does not renew; the new owner starts their own.
 - Giving up a branch, in one transaction, ends its memberships, removes it from its organisation, deletes its draft, counts both declarations as withdrawn and deletes the published copy. The branch is then unclaimed.
 - The plan ends at once, not at the end of the paid period, and the page says so before the owner confirms. A job tells the payment provider to end it, and retries until the provider confirms. The account is erased only after that.
 - The public then sees "not found" at the school's address, as after a withdrawn declaration. The earlier public facts do not come back by themselves. The page returns when an operator lists the school again, or when a new owner's claim is approved and they publish.

@@ -35,11 +35,10 @@ ADR-001 also leaves WhatsApp to be "decided at Phase 3". The owner has since put
 - One production setting controls this. It is off by default. While it is off:
   - no page shows a link to sign up, claim a school, save a school or send an enquiry, and the addresses for claims, lists and enquiries answer "not found" (404);
   - the sign-in page works for operators only. It gives everyone the same answer, sends a code only to an operator's address, and stores no other address typed into it;
-  - operators can sign in, add admins, and add and edit listings.
+  - operators can sign in, add admins, and add and edit listings, but the public cannot see those listings yet.
 - A test covers each of these with the setting off.
 - Operator addresses come from two places only: the superadmin's is set by a command run on the server, and the superadmin adds the admins'.
 - If the review finds that the storage location must change, ADR-001's own "Revisit when" applies before the setting is turned on.
-- Whether listings made by operators are shown to the public before the review is finished is not decided here.
 
 **Replaces "WhatsApp is decided at Phase 3"**
 - WhatsApp notices to schools are built in Phase 3, after enquiries by email work.
