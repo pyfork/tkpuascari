@@ -1,6 +1,6 @@
 # ADR-007: One program, split into modules that each own their tables
 
-Status:   Proposed
+Status:   Proposed (Accepted when this file merges)
 Door:     two-way at first; costly once features cross the lines
 Deciders: the owner
 
@@ -21,18 +21,18 @@ ADR-001 puts everything in one Go program with one database. Without lines insid
 
 | Module | Owns | May call |
 |---|---|---|
-| `identity` | people, sign-in attempts, sessions, passkeys | none |
-| `access` | memberships, operator roles, the record of access changes; the one access check (ADR-005) | `identity` |
+| `identity` | people, sign-in attempts, sessions, remembered browsers, passkeys | none |
+| `access` | memberships, operator roles, the record of access changes; the one access check and the list of public actions (ADR-005) | `identity` |
 | `plans` | subscriptions, payment-provider events, which paid features each branch has on | `identity`, `access` |
 | `directory` | published copies, search rows, towns, curricula, page addresses; every public page | `plans` |
-| `schools` | organisations, branches, claims, drafts, revisions, declarations, photos | `identity`, `access`, `plans`, `directory` |
+| `schools` | organisations, branches, claims, drafts, revisions, erasure records, declarations, photos | `identity`, `access`, `plans`, `directory` |
 | `lists` | parents' lists | `identity`, `access`, `directory` |
 
 - Shared tools (database, job queue, email, clock, files, page layout) live in `platform`. It holds no product rules and calls no module.
 - A module lives in `internal/<name>/`. Others may import only `internal/<name>/api`. `main` only connects the parts.
 - A module reads and writes only its own tables. A foreign key may point to another module's id.
 - When one action must change two modules at once, such as publishing, the caller passes its transaction to the other module's `api`. Work that can wait goes through the job queue.
-- No module calls back up the table. If a lower one needs to tell a higher one something, it adds a job.
+- No module calls back up the table. If a lower one needs to tell a higher one something, it adds a job. Deleting an account shows both ways: it starts in `schools`, which checks that no school is left without an owner, then calls `identity` to erase the person, and `identity` adds a job that has `lists` delete theirs.
 - A new feature that owns new tables gets its own module, and the pull request that adds it adds its row to the architecture document. Modules are made when first needed, not as empty folders.
 - Two checks fail the build: [`depguard`](https://golangci-lint.run/docs/linters/configuration/#depguard) on imports, and a script that finds a module's SQL naming a table it does not own.
 
