@@ -1,4 +1,4 @@
-# ADR-003: Passkeys: required for operators, offered to schools and parents
+# ADR-003: Passkeys: required for operators, offered to centers and parents
 
 Status:   Proposed (Accepted when this file merges)
 Door:     two-way (it can be tightened or replaced without touching other accounts)
@@ -6,7 +6,7 @@ Deciders: the owner
 
 ## Context
 
-Two operator roles run the platform. One superadmin alone manages admin users; admins manage everything else. Both can see school staff's contact details and decide who controls a school's page. Everyone signs in with an emailed code (ADR-002). For operators, control of a mailbox should not be enough by itself. The owner also wants passkeys for parents, and for school owners once an operator has approved their school.
+Two operator roles run the platform. One superadmin alone manages admin users; admins manage everything else. Both can see center staff's contact details and decide who controls a center's page. Everyone signs in with an emailed code (ADR-002). For operators, control of a mailbox should not be enough by itself. The owner also wants passkeys for parents, and for center owners once an operator has approved their center.
 
 A passkey is a sign-in key held by a phone, a computer or a password manager, and unlocked with a fingerprint, face or PIN. It answers only the real site.
 
@@ -23,7 +23,7 @@ For operators:
 4. A passkey in place of the code.
    + One step fewer.  − One thing to lose, and one check in place of two.
 
-For school owners and parents:
+For center owners and parents:
 
 5. The emailed code only.
    + Nothing to build.  − Every sign-in waits for an email.
@@ -40,12 +40,12 @@ For school owners and parents:
 - An operator's first passkey needs a one-time setup code, valid for 24 hours, that the superadmin hands over by some way other than email. The superadmin's own setup code comes from a command run on the server.
 - The page asks each operator to add a second passkey on another device. An operator who loses all of them gets a new setup code the same way, which removes the old passkeys. There are no backup codes and no recovery by email.
 - There is exactly one superadmin. The database refuses a second, and the app refuses to remove the last. Handing the role over is a command run on the server.
-- Only the superadmin can list, add, change or remove admins, or approve a claim on a school that already has an owner. An admin can ask for that approval. The server enforces it. A removed admin loses access at the next request.
+- Only the superadmin can list, add, change or remove admins, or approve a claim on a center that already has an owner. An admin can ask for that approval. The server enforces it. A removed admin loses access at the next request.
 - Every sign-in to operator pages, passkey change and role change is recorded with who, what and when.
 - Library: [`go-webauthn/webauthn`](https://github.com/go-webauthn/webauthn) (BSD-3-Clause), used only inside the sign-in module. Only the passkey step needs scripts. Signing in by code works without them.
 
-**School owners and parents: offered**
-- The first sign-in is always by emailed code. After that, a parent may add a passkey at any time. A school owner may add one once an operator has approved their school.
+**Center owners and parents: offered**
+- The first sign-in is always by emailed code. After that, a parent may add a passkey at any time. A center owner may add one once an operator has approved their center.
 - A passkey then signs them in without a code. The emailed code keeps working, and is the way back in after losing a device.
 - Adding or removing a passkey needs a code or passkey check in the last 15 minutes, and the person is told by email.
 - A passkey added this way never counts as the operator check, even for the same person.
@@ -62,6 +62,6 @@ For school owners and parents:
 
 - There are more than 10 operators: consider roles beyond these two.
 - The library has had no release for 12 months, or has an unfixed security advisory for more than 30 days.
-- A school asks in writing for passkeys to be required for its own staff.
+- A center asks in writing for passkeys to be required for its own staff.
 
 Design-Opus5.6-agent
