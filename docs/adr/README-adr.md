@@ -12,6 +12,8 @@ An accepted ADR is never edited, so changes to it are listed here. Each one coun
 | Data: PostgreSQL "with its own database and login" | ADR-005 | Two logins: one owns the tables and runs migrations, the app uses the other. Neither is the superuser |
 | Consequences: data location goes to a local reviewer "before parent data is collected (Phase 3)" | ADR-008 | The review is finished, and its answers built, before anyone outside the platform admins signs up |
 | Email: "WhatsApp is decided at Phase 3" | ADR-008 | WhatsApp notices to centers are built in Phase 3, as well as email |
+| Files: one private bucket and one public | ADR-011 | A third, private one holds proof files such as certificates. It is never backed up |
+| Consequences: after a photo changes, new object keys are used, "not cache purges" | ADR-011 | New keys, and the old public files are deleted and both caches cleared |
 
 ## Points of later ADRs changed since
 
@@ -37,3 +39,7 @@ The same rule applies: each one counts once its own file has merged.
 | ADR-003: a passkey is optional for center owners | ADR-010 | Still optional, except to hand over a center |
 | ADR-004: approving a claim deletes the earlier owner's draft | ADR-010 | Kept for 30 days, for platform admins only, if the superadmin approved it. It stays with the listing if the owner did |
 | ADR-009: a new phone number or email is confirmed through the old one | ADR-010 | So are the WhatsApp number and the website link, and an old contact brought back |
+| ADR-004: what a check holds | ADR-011 | A certificate's check holds more, is never edited, and a renewal adds a new one |
+| ADR-009: the center is warned 30 days before a registration ends | ADR-011 | 60, 30, 10 and 3 days before |
+| ADR-009: the page returns when a platform admin records the new registration | ADR-011 | It returns by itself once a platform admin confirms that the title, serial number and expiry date match the certificate |
+| ADR-009: the uploaded certificate is deleted once the application is decided | ADR-011 | Or 30 days after the upload, if undecided. The same for every proof file |
