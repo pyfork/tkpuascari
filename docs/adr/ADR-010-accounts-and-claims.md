@@ -1,0 +1,113 @@
+# ADR-010: Sign-in links after five codes, accounts that can be locked, and one owner for each center
+
+Status:   Proposed (Accepted when this file merges)
+Door:     two-way
+Deciders: the owner
+
+Changes points of ADR-002, ADR-003, ADR-004 and ADR-009, listed in `README-adr.md`. Everything else in them stands.
+
+## Context
+
+ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who controls a center, and ADR-009 how a phone number or email changes. Some points are still open: what happens when someone has asked for several codes, how platform admins help a person who has lost control of an account, which actions need a new check, what a claim is decided on, and which contacts count. If these are wrong, a person cannot get back into their account, or a center's page is run by someone who should not run it.
+
+## Options considered
+
+**After several codes**
+1. Send no more until time has passed, as in ADR-002.
+   + Nothing to build.  − A person whose codes keep failing can only wait.
+2. **Send a sign-in link that works only in the browser that asked** (chosen).
+   + Nothing to type, and the person can go on at once.  − The link must be opened in that same browser.
+3. Send a link that works on any device.
+   + Easiest to open.  − It signs in whichever device opens the email, which is why ADR-002 ruled links out.
+
+**Helping someone who has lost control of an account**
+4. Leave it to the person: "sign out everywhere", or a new account.
+   + No work for platform admins.  − It needs a working sign-in, and a new account does not hold the center.
+5. **A platform admin can lock an account, and unlock it once the person is confirmed** (chosen).
+   + Works when the person cannot sign in.  − Platform admins must check who is asking.
+
+**Who controls a center**
+6. One or more owners, as in ADR-004.
+   + Partners can share it.  − Two owners can disagree, and a second owner can be added with no approval.
+7. **Exactly one center owner; everyone else is a center admin** (chosen).
+   + It is always clear who decides, and every change of owner is approved.  − Partners must choose one of them.
+
+## Decision
+
+**Codes, then a link** (changes ADR-002)
+- A code still ends after five wrong tries. One address can be sent 5 codes in any 2 hours, in place of 5 an hour. The next request sends a sign-in link instead, and the page then shows no code box.
+- Links go on until a sign-in succeeds or a set time has passed, kept with the figures named below.
+- Codes and links count together toward ADR-002's daily ceilings, which stay as they are. A successful sign-in does not reset them.
+- A remembered browser still has its own count, for codes and links alike.
+- The page switches in the same way, with the same words, whether or not the address has an account.
+- The link works only in the browser that asked for it, once, for 10 minutes, and ends when a newer code or link is made. Opening it shows a page with one button; only pressing the button signs the person in. The first sign-in makes the account, as with a code.
+- Opened anywhere else, it signs nobody in, is not used up, and says to open it in the browser that asked.
+- The link holds a random value of at least 128 bits. It is made, sent and stored as ADR-002 says for codes: only a keyed hash is kept, and the value never appears in logs. Its page does not pass its own address to any other site.
+- Wrong codes are also counted across the whole site. At set levels every platform admin is alerted. At a higher one, 6-digit codes stop and browsers that are not remembered get a link; codes come back by themselves when the count falls. The figures are kept outside this repository.
+- Wherever ADR-002, ADR-003 or this file asks for a code, a sign-in link counts as well.
+
+**Locking an account**
+- A platform admin can lock the account of a center owner, a center admin or a parent. Only the superadmin can lock an admin's. The superadmin's own cannot be locked from the site.
+- Locking ends every session, forgets every remembered browser, cancels any contact change still waiting to be confirmed, and stops codes, links and passkeys for that account. The sign-in page's words do not change.
+- The center's page stays as it is, and its other members keep their access. Nothing is deleted.
+- The person is told by email, at the current address and at the earlier one if it is still held.
+- An account stays locked until a platform admin unlocks it, having confirmed the person:
+  - a center owner, by the same proof as a claim (below);
+  - a center admin, by the center owner;
+  - a parent, by a code sent to the account's current email or the earlier one;
+  - an admin, by the superadmin.
+- Unlocking can set a new email, which takes effect only after a code sent to it is entered. It removes the account's passkeys, and the person can add new ones.
+- After an email changes, the earlier one is kept for 30 days, for this use only.
+- Every lock and unlock is recorded with who, what, when and why.
+
+**Platform admins** (changes ADR-002 and ADR-003)
+- These actions need a passkey check made for that one action, every time, however recent the last check:
+  - adding or removing an admin;
+  - approving a claim on a center that has an owner;
+  - erasing;
+  - removing a listing;
+  - locking or unlocking an account.
+- An admin's email is changed only by the superadmin; the superadmin's only by a command run on the server. The passkeys that open the platform admin pages are added and removed only there. The ordinary account page refuses all of these.
+
+**One center owner** (changes ADR-004)
+- A claimed listing has exactly one center owner, and the database refuses a second. Every other member is a center admin.
+- The owner changes only through a claim or a handover, and a platform admin approves each. No other action gives anyone the owner role.
+- Only the center owner can add, change or remove center admins, ask for a changed contact, or hand over or give up the center. The server enforces it.
+- Adding or changing a center admin, and asking for a changed contact, join ADR-002's list of actions that need a code or passkey check in the last 15 minutes.
+
+**Claims** (changes ADR-004)
+- A claim is decided on two documents: the center's business registration, and its license from the authority for that kind of center.
+- The person claiming must be named on the business registration, or bring a letter signed by someone who is.
+- If the records are in order the claim is approved. ADR-003 and ADR-004 still say who may approve it.
+- On approval, the earlier owner and the new one are both told by email. Every decision is recorded with its reason.
+- When a claim takes a listing from an earlier owner, that owner's draft is kept for 30 days, open to platform admins only, and then deleted. If the decision turns out to be wrong in that time, the superadmin can give the listing back with that draft. A paid plan that has ended does not come back by itself. Giving up a center still deletes its draft at once.
+
+**Opening enquiries**
+- A center's enquiries, and any export of them, open only if the person has made a code or passkey check in that session in the last 7 days. If not, the page asks for one and then goes on to where they were going.
+
+**Contacts** (changes ADR-009)
+- ADR-009's rule covers every contact on a page: phone numbers, the WhatsApp number, the email and the website link. A change goes live only once it is confirmed, and every member is told.
+- Adding a contact where there was none is a change. So is bringing back an old one, or accepting a platform admin's suggestion. Removing one goes live at once; one added later is confirmed through the last one that was live.
+- A changed email is confirmed by a code sent to the old one. A changed phone or WhatsApp number is confirmed by a platform admin's call to the old one. A website link, or a contact added where there was none, is confirmed through the page's published email, or by a call to its published number.
+- An address that signs in the person asking does not count as confirmation. A platform admin then calls the published number.
+- If the old contact no longer works, another published one is used in the same way. If none can be reached, a platform admin decides on the same proof as a claim.
+- Contacts sent with a first submission are approved with it, and need no confirmation of their own. A platform admin can bring back an earlier contact when unlocking an account.
+
+## Consequences
+
++ Someone whose codes keep failing can still sign in, and someone who has lost their account has a way back.
++ Every change of who controls a center has a person's approval and a record.
+− The link must be opened in the browser that asked. A mail app that opens links in its own window, or email read on another device, means copying the link across.
+− Platform admins make calls, check papers for unlocks, and touch their passkey more often.
+− A changed phone number waits for a platform admin's call.
+− Center staff who stay signed in are asked for a code once a week to read enquiries.
+− A business with several partners must name one of them as center owner.
+− A draft and an earlier email are kept for up to 30 days, so an erasure must reach both.
+
+## Revisit when
+
+- More than 1 in 20 people who are sent a link do not sign in within 10 minutes.
+- Platform admins make more than 10 confirmation calls in a week: consider confirming by a message sent automatically.
+- More than 1 in 10 centers ask for a second owner.
+
+Design-Opus5.6-agent
