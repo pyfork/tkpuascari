@@ -100,15 +100,20 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 - A platform admin verifies them first. If they are not in order, the claim is refused, and the present owner is not asked.
 - If the center has no owner, the platform admin then approves the claim.
 - If it has one, the present owner is asked to approve, by email, at their current address and at every earlier one still held. The email only opens a page for that owner, signed in.
-  - The owner sees the name of the person claiming, the name of the business on the registration, and what approving will do to the page and the plan. They do not see the person's email, phone, documents or identity number. The person is told this before sending the claim.
+  - The owner sees the name of the person claiming, the name of the business on the registration, and what approving will do: the page stays online, the plan ends with the paid period, earlier enquiries close, and their own access ends. They do not see the person's email, phone, documents or identity number. The person is told this before sending the claim.
   - The owner's approval needs a code or passkey check in the last 15 minutes. It completes the claim, with no further approval.
   - If the owner refuses, or answers but has not decided 3 days after the first email, nothing changes by itself. The superadmin decides on the documents, with a written reason.
   - If the owner cannot be reached, the superadmin may approve the claim 3 days after the first email. That needs no answer to the email, and none to calls on at least two different days to a published number that has been live for 30 days or more. Each attempt is recorded.
   - If the owner's account is locked, the superadmin decides, as after a refusal.
   - Once the owner has been asked, no handover of that center can be confirmed until the claim is settled.
-- An approved claim has the effects ADR-004 gives it. The person claiming learns only the outcome, and nothing about the present owner.
+- A claim the present owner approves keeps the center running:
+  - The page stays online. The draft, versions, records and center admins stay with the listing, and the new owner can remove the center admins. The earlier owner's membership ends.
+  - The company, registration and license on the page change to the verified ones, and the documents are not asked for again.
+  - The plan runs to the end of the paid period and does not renew. The new owner starts their own.
+  - The new owner has 30 days to make both declarations and add their own details to the business record; otherwise the page goes offline until that is done. They cannot publish until the details are in.
+- Every other approved claim has the effects ADR-004 gives it. In every case the person claiming learns only the outcome, and nothing about the present owner.
 - On approval, the earlier owner and the new one are both told by email. Every decision is recorded with its reason.
-- When a claim takes a listing from an earlier owner, that owner's draft is kept for 30 days, open to platform admins only, and then deleted. If the decision turns out to be wrong in that time, the superadmin can give the listing back with that draft. A paid plan that has ended does not come back by itself. Giving up a center still deletes its draft at once.
+- When the superadmin approves a claim on a center that has an owner, the earlier owner's draft is kept for 30 days, open to platform admins only, and then deleted. If the decision turns out to be wrong in that time, the superadmin can give the listing back with that draft. A paid plan that has ended does not come back by itself. Giving up a center still deletes its draft at once.
 
 **Opening enquiries**
 - A center's enquiries, and any export of them, open only if the person has made a code or passkey check in that session in the last 7 days. If not, the page asks for one and then goes on to where they were going.
