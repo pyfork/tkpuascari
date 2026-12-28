@@ -29,5 +29,8 @@ The same rule applies: each one counts once its own file has merged.
 | ADR-002: a person changes their own email with a code | ADR-010 | Not platform admins: the superadmin changes an admin's, and a command on the server the superadmin's |
 | ADR-003: a passkey check lasts up to 12 hours | ADR-010 | Five kinds of action need a new one every time |
 | ADR-004: a claimed listing has at least one owner | ADR-010 | Exactly one center owner. Every other member is a center admin |
+| ADR-004: the new owner accepts a handover and an operator approves it | ADR-010 | The center owner confirms it with a passkey. A change of company is still approved |
+| ADR-002: handing over a center needs a code or passkey check in the last 15 minutes | ADR-010 | A passkey check made for that one action, with a passkey at least 7 days old |
+| ADR-003: a passkey is optional for center owners | ADR-010 | Still optional, except to hand over a center |
 | ADR-004: approving a claim deletes the earlier owner's draft | ADR-010 | Kept for 30 days, for platform admins only |
 | ADR-009: a new phone number or email is confirmed through the old one | ADR-010 | So are the WhatsApp number and the website link, and an old contact brought back |

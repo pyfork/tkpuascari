@@ -30,7 +30,13 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 6. One or more owners, as in ADR-004.
    + Partners can share it.  − Two owners can disagree, and a second owner can be added with no approval.
 7. **Exactly one center owner; everyone else is a center admin** (chosen).
-   + It is always clear who decides, and every change of owner is approved.  − Partners must choose one of them.
+   + It is always clear who decides.  − Partners must choose one of them.
+
+**How a center is handed over**
+8. A platform admin approves it, as in ADR-004.
+   + A second person looks at it.  − The center waits, for a choice that is its owner's to make.
+9. **The center owner confirms it with a passkey** (chosen).
+   + Done in minutes, by the person who decides.  − The owner needs a passkey, set up some days before.
 
 ## Decision
 
@@ -71,9 +77,20 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 
 **One center owner** (changes ADR-004)
 - A claimed listing has exactly one center owner, and the database refuses a second. Every other member is a center admin.
-- The owner changes only through a claim or a handover, and a platform admin approves each. No other action gives anyone the owner role.
+- The owner changes only through a claim, which a platform admin approves, or a handover, which the center owner confirms (below). No other action gives anyone the owner role.
 - Only the center owner can add, change or remove center admins, ask for a changed contact, or hand over or give up the center. The server enforces it.
 - Adding or changing a center admin, and asking for a changed contact, join ADR-002's list of actions that need a code or passkey check in the last 15 minutes.
+
+**Handing over a center** (changes ADR-002, ADR-003 and ADR-004)
+- The center owner picks one of the listing's center admins, who must have signed in before, and changes their type to owner. Nothing changes yet. No platform admin approves it, and the new owner has no separate step to accept.
+- The center owner is sent an email with a link. It opens the confirm page, only for that owner, signed in. Opening it confirms nothing. The link lasts 24 hours.
+- The confirm page names the center, the present owner and the new one. The handover happens when the owner confirms with a passkey check made for that one action. A code or a sign-in link does not count.
+- The passkey must have been on the account for at least 7 days. An owner who has none adds one, and can hand over 7 days later. Passkeys stay optional for everything else a center owner does.
+- In one transaction the new person becomes the center owner and the earlier one a center admin, whom the new owner can remove. Both are told by email.
+- A listing has at most one handover waiting. The owner can cancel it, and locking either account, or removing the new person from the listing, cancels it too.
+- The person receiving the center does not count toward the plan's seats, so a center on the free plan can hand over too.
+- The page, draft, versions, records, declarations and plan stay with the listing. If the business behind the center changes as well, the new owner sends the new registration and license. That is a change to a reviewed field, which a platform admin verifies (ADR-004), and ADR-004's rule for the plan applies once it is approved.
+- Every handover is recorded: who started it, who confirmed it, to whom and when.
 
 **Claims** (changes ADR-004)
 - A claim is decided on two documents: the center's business registration, and its license from the authority for that kind of center.
@@ -96,12 +113,14 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 ## Consequences
 
 + Someone whose codes keep failing can still sign in, and someone who has lost their account has a way back.
-+ Every change of who controls a center has a person's approval and a record.
++ Every change of who controls a center is confirmed by a person and recorded.
++ A center can be handed over without waiting for a platform admin.
 − The link must be opened in the browser that asked. A mail app that opens links in its own window, or email read on another device, means copying the link across.
 − Platform admins make calls, check papers for unlocks, and touch their passkey more often.
 − A changed phone number waits for a platform admin's call.
 − Center staff who stay signed in are asked for a code once a week to read enquiries.
 − A business with several partners must name one of them as center owner.
+− An owner without a passkey waits 7 days to hand over, and a passkey needs a browser with scripts on.
 − An earlier owner's draft and earlier emails are kept for a time, so an erasure must reach both.
 
 ## Revisit when
