@@ -50,14 +50,14 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 - A platform admin can lock the account of a center owner, a center admin or a parent. Only the superadmin can lock an admin's. The superadmin's own cannot be locked from the site.
 - Locking ends every session, forgets every remembered browser, cancels any contact change still waiting to be confirmed, and stops codes, links and passkeys for that account. The sign-in page's words do not change.
 - The center's page stays as it is, and its other members keep their access. Nothing is deleted.
-- The person is told by email, at the current address and at the earlier one if it is still held.
+- The person is told by email, at the current address and at every earlier one still held.
 - An account stays locked until a platform admin unlocks it, having confirmed the person:
   - a center owner, by the same proof as a claim (below);
-  - a center admin, by the center owner;
-  - a parent, by a code sent to the account's current email or the earlier one;
+  - a center admin, by the center owner, if the owner's account is not locked and its email has not changed in the last 30 days; otherwise by the same proof as a claim;
+  - a parent, by a code sent to one address only: the current email if it had not changed in the 30 days before the lock, otherwise the oldest earlier one still held;
   - an admin, by the superadmin.
-- Unlocking can set a new email, which takes effect only after a code sent to it is entered. It removes the account's passkeys, and the person can add new ones.
-- After an email changes, the earlier one is kept for 30 days, for this use only.
+- The person confirmed says which email the account will use from then on. It takes effect, and the account opens, only after a code sent to it is entered. Unlocking removes the account's passkeys, and the person can add new ones.
+- When an email changes, the earlier one is held until 30 days have passed with no further change, so after several changes all of them are held. While an account is locked, none is deleted. They are used only for the rules in this file.
 - Every lock and unlock is recorded with who, what, when and why.
 
 **Platform admins** (changes ADR-002 and ADR-003)
@@ -89,7 +89,7 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 - ADR-009's rule covers every contact on a page: phone numbers, the WhatsApp number, the email and the website link. A change goes live only once it is confirmed, and every member is told.
 - Adding a contact where there was none is a change. So is bringing back an old one, or accepting a platform admin's suggestion. Removing one goes live at once; one added later is confirmed through the last one that was live.
 - A changed email is confirmed by a code sent to the old one. A changed phone or WhatsApp number is confirmed by a platform admin's call to the old one. A website link, or a contact added where there was none, is confirmed through the page's published email, or by a call to its published number.
-- An address that signs in the person asking does not count as confirmation. A platform admin then calls the published number.
+- The email of the person asking, current or earlier and still held, does not count as confirmation. A platform admin then calls the published number.
 - If the old contact no longer works, another published one is used in the same way. If none can be reached, a platform admin decides on the same proof as a claim.
 - Contacts sent with a first submission are approved with it, and need no confirmation of their own. A platform admin can bring back an earlier contact when unlocking an account.
 
@@ -102,7 +102,7 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 − A changed phone number waits for a platform admin's call.
 − Center staff who stay signed in are asked for a code once a week to read enquiries.
 − A business with several partners must name one of them as center owner.
-− A draft and an earlier email are kept for up to 30 days, so an erasure must reach both.
+− An earlier owner's draft and earlier emails are kept for a time, so an erasure must reach both.
 
 ## Revisit when
 
