@@ -43,3 +43,5 @@ The same rule applies: each one counts once its own file has merged.
 | ADR-009: the center is warned 30 days before a registration ends | ADR-011 | 60, 30, 10 and 3 days before |
 | ADR-009: the page returns when a platform admin records the new registration | ADR-011 | It returns by itself once a platform admin confirms that the title, serial number and expiry date match the certificate |
 | ADR-009: the uploaded certificate is deleted once the application is decided | ADR-011 | Or 30 days after the upload, if undecided. The same for every proof file |
+| ADR-004: restoring a backup means repeating later erasures | ADR-012 | A command repeats them from a list kept off the server, with everything else that was ended since, before the site opens |
+| ADR-004: what erasing a block, or deleting an account, reaches | ADR-012 | Every place on one list, such as passkeys, checks, typed reasons and earlier emails |
