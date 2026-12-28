@@ -23,3 +23,17 @@ The same rule applies: each one counts once its own file has merged.
 | ADR-004: a check may have an end date | ADR-009 | A page goes offline when a required registration ends |
 | ADR-004: how long versions are kept is not decided | ADR-009 | 12 months to compare or bring back, then a private record until three years |
 | ADR-005: four public actions | ADR-009 | Five: "Report a page" is added |
+| ADR-002: one address can be sent 5 codes an hour | ADR-010 | 5 codes in 2 hours, then a sign-in link. The daily ceilings stand |
+| ADR-002: a sign-in link is ruled out | ADR-010 | Used after 5 codes, and only in the browser that asked for it |
+| ADR-002: what needs a code or passkey check in the last 15 minutes | ADR-010 | Adds changing a contact, and adding or changing a center admin. Opening enquiries needs one from the last 7 days |
+| ADR-002: a person changes their own email with a code | ADR-010 | Not platform admins: the superadmin changes an admin's, and a command on the server the superadmin's |
+| ADR-003: a passkey check lasts up to 12 hours | ADR-010 | Five kinds of action need a new one every time |
+| ADR-004: a claimed listing has at least one owner | ADR-010 | Exactly one center owner. Every other member is a center admin |
+| ADR-004: the new owner accepts a handover and an operator approves it | ADR-010 | The center owner confirms it with a passkey. A change of company is still approved |
+| ADR-003 and ADR-004: only the superadmin approves a claim on a center that has an owner | ADR-010 | Once the documents are verified, the present owner's approval completes it. If they refuse, do not decide or cannot be reached, the superadmin decides |
+| ADR-004: approving a claim on a center that has an owner first does everything giving it up does | ADR-010 | Not if the present owner approved it: the page stays online, and the plan runs to the end of the paid period |
+| ADR-004: both declarations belong to the listing, whoever its owner is | ADR-010 | The new owner makes both again after a claim, or if a handover changes the business |
+| ADR-002: handing over a center needs a code or passkey check in the last 15 minutes | ADR-010 | A passkey check made for that one action, with a passkey at least 7 days old |
+| ADR-003: a passkey is optional for center owners | ADR-010 | Still optional, except to hand over a center |
+| ADR-004: approving a claim deletes the earlier owner's draft | ADR-010 | Kept for 30 days, for platform admins only, if the superadmin approved it. It stays with the listing if the owner did |
+| ADR-009: a new phone number or email is confirmed through the old one | ADR-010 | So are the WhatsApp number and the website link, and an old contact brought back |
