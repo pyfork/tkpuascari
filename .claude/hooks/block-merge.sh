@@ -58,14 +58,6 @@ while IFS= read -r merge_seg; do
   fi
 done <<< "$(printf '%s' "$command" | grep -Eo 'gh[[:space:]]+pr[[:space:]]+merge[^;&|]*' || true)"
 
-# Block opening a PR while a story promotion is owed: the session-start hook
-# says it, this stops a session that ignored it. Skipped if the script isn't installed.
-if printf '%s' "$command" | grep -Eq 'gh[[:space:]]+pr[[:space:]]+create'; then
-  owed_script="$(cd "$(dirname "$0")" && pwd)/promotion-owed.sh"
-  owed=""
-  [ -f "$owed_script" ] && owed="$(bash "$owed_script" 2>/dev/null || true)"
-  [ -z "$owed" ] || deny "Guard 1B: a story promotion is owed ($owed). Move it to stories-accepted/ before opening a PR."
-fi
 
 # Block editing the hook or its settings without owner approval this session
 guard_path_re='\.claude/(settings\.json|hooks/block-merge\.sh)'

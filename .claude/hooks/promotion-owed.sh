@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builder-Sonnet5.5-agent
-# Prints "<id> complete: promote it (an app story only once it is also live)" for every `State: ready` story whose
-# slices are all on main. Run at session start, and by block-merge.sh before
-# `gh pr create`. Silent when nothing is owed.
+# Reminds, for every `State: ready` story whose slices are all on main, to ask
+# the owner to try it. Run at session start; it blocks nothing. Silent when
+# nothing is owed.
 # Reads local refs only, never the network, so the hook's time limit can't
 # matter; the cost is that origin/main is as fresh as the last fetch.
 # shortcut: "slice on main" is a `Position: Slice N of <feature>` line in a
@@ -15,6 +15,8 @@ stories="${STORIES_DIR:-docs/owner/stories}"
 ref="${MAIN_REF:-origin/main}"
 git rev-parse -q --verify "$ref" > /dev/null 2>&1 || exit 0
 log="$(git log "$ref" --format=%B 2> /dev/null)"
+# the main checkout's folder name, also from a worktree
+repo="$(basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")")"
 
 # one line per citation: "<feature> <N> <id>", from each plan's `Story:` lines
 cites="$(git ls-tree -r --name-only "$ref" plans/ 2> /dev/null | grep -E '^plans/.+-plan\.md$' | while IFS= read -r p; do
@@ -37,6 +39,6 @@ for file in "$stories"/*.md; do
   while read -r f n _; do
     grep -Eq "^Position:[[:space:]]+Slice $n of $f([^[:alnum:]_-]|\$)" <<< "$log" || { built=0; break; }
   done <<< "$rows"
-  [ "$built" = 1 ] && echo "$id complete: promote it (an app story only once it is also live)"
+  [ "$built" = 1 ] && echo "$repo: $id is built. Ask the owner to try it (an app story only once it is also live). Move it only after the owner says yes."
 done
 exit 0
