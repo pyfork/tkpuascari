@@ -69,7 +69,7 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 **Platform admins** (changes ADR-002 and ADR-003)
 - These actions need a passkey check made for that one action, every time, however recent the last check:
   - adding or removing an admin;
-  - approving a claim on a center that has an owner;
+  - approving a claim on a center that has an owner, or giving such a center back;
   - erasing;
   - removing a listing;
   - locking or unlocking an account.
@@ -77,7 +77,7 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 
 **One center owner** (changes ADR-004)
 - A claimed listing has exactly one center owner, and the database refuses a second. Every other member is a center admin.
-- The owner changes only through a claim, which a platform admin approves, or a handover, which the center owner confirms (below). No other action gives anyone the owner role.
+- The owner changes only through a claim or a handover, each decided as below. No other action gives anyone the owner role.
 - Only the center owner can add, change or remove center admins, ask for a changed contact, or hand over or give up the center. The server enforces it.
 - Adding or changing a center admin, and asking for a changed contact, join ADR-002's list of actions that need a code or passkey check in the last 15 minutes.
 
@@ -88,19 +88,31 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 - The passkey must have been on the account for at least 7 days. An owner who has none adds one, and can hand over 7 days later. Passkeys stay optional for everything else a center owner does.
 - In one transaction the new person becomes the center owner and the earlier one a center admin, whom the new owner can remove. Both are told by email.
 - A listing has at most one handover waiting. The owner can cancel it, and locking either account, or removing the new person from the listing, cancels it too.
-- The person receiving the center does not count toward the plan's seats, so a center on the free plan can hand over too.
-- The page, draft, versions, records, declarations and plan stay with the listing. If the business behind the center changes as well, the new owner sends the new registration and license. That is a change to a reviewed field, which a platform admin verifies (ADR-004), and ADR-004's rule for the plan applies once it is approved.
-- Every handover is recorded: who started it, who confirmed it, to whom and when.
+- When a plan has no free seat, the owner can still add one person to receive the center. That extra place lasts 30 days from the day they are added, handed over or not. If there is still no free seat then, the center admin who holds it, who after a handover is the earlier owner, loses access.
+- The page, draft, versions, records and plan stay with the listing.
+- The confirm page asks whether the business behind the center is changing too. If it is, the new owner has 30 days to send the new registration and license and to make both declarations again; otherwise the page goes offline until that is done. A platform admin verifies them as a change to a reviewed field (ADR-004), and ADR-004's rule for the plan applies once they are approved.
+- Whatever the answer, the new owner adds their own details to the business record (ADR-009), without seeing the earlier owner's, and cannot publish until they have.
+- Every handover is recorded: who started it, who confirmed it, to whom, when, and the answer about the business.
 
-**Claims** (changes ADR-004)
-- A claim is decided on two documents: the center's business registration, and its license from the authority for that kind of center.
+**Claims** (changes ADR-003 and ADR-004)
+- Every claim rests on two documents: the center's business registration, and its license from the authority for that kind of center.
 - The person claiming must be named on the business registration, or bring a letter signed by someone who is.
-- If the records are in order the claim is approved. ADR-003 and ADR-004 still say who may approve it.
+- A platform admin verifies them first. If they are not in order, the claim is refused, and the present owner is not asked.
+- If the center has no owner, the platform admin then approves the claim.
+- If it has one, the present owner is asked to approve, by email, at their current address and at every earlier one still held. The email only opens a page for that owner, signed in.
+  - The owner sees the name of the person claiming, the name of the business on the registration, and what approving will do to the page and the plan. They do not see the person's email, phone, documents or identity number. The person is told this before sending the claim.
+  - The owner's approval needs a code or passkey check in the last 15 minutes. It completes the claim, with no further approval.
+  - If the owner refuses, or answers but has not decided 3 days after the first email, nothing changes by itself. The superadmin decides on the documents, with a written reason.
+  - If the owner cannot be reached, the superadmin may approve the claim 3 days after the first email. That needs no answer to the email, and none to calls on at least two different days to a published number that has been live for 30 days or more. Each attempt is recorded.
+  - If the owner's account is locked, the superadmin decides, as after a refusal.
+  - Once the owner has been asked, no handover of that center can be confirmed until the claim is settled.
+- An approved claim has the effects ADR-004 gives it. The person claiming learns only the outcome, and nothing about the present owner.
 - On approval, the earlier owner and the new one are both told by email. Every decision is recorded with its reason.
 - When a claim takes a listing from an earlier owner, that owner's draft is kept for 30 days, open to platform admins only, and then deleted. If the decision turns out to be wrong in that time, the superadmin can give the listing back with that draft. A paid plan that has ended does not come back by itself. Giving up a center still deletes its draft at once.
 
 **Opening enquiries**
 - A center's enquiries, and any export of them, open only if the person has made a code or passkey check in that session in the last 7 days. If not, the page asks for one and then goes on to where they were going.
+- Enquiries belong to the business that received them. When a claim is approved, a center is given up, or a handover changes the business, earlier enquiries close to the center at once and are deleted after 30 days.
 
 **Contacts** (changes ADR-009)
 - ADR-009's rule covers every contact on a page: phone numbers, the WhatsApp number, the email and the website link. A change goes live only once it is confirmed, and every member is told.
@@ -116,6 +128,7 @@ ADR-002 settles sign-in, ADR-003 the platform admins' second check, ADR-004 who 
 + Every change of who controls a center is confirmed by a person and recorded.
 + A center can be handed over without waiting for a platform admin.
 − The link must be opened in the browser that asked. A mail app that opens links in its own window, or email read on another device, means copying the link across.
+− A claim on a center that has an owner can wait 3 days or more for an answer.
 − Platform admins make calls, check papers for unlocks, and touch their passkey more often.
 − A changed phone number waits for a platform admin's call.
 − Center staff who stay signed in are asked for a code once a week to read enquiries.
